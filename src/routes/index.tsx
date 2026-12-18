@@ -333,22 +333,25 @@ function Intro() {
 function FeaturedWork() {
   const items = [
     {
-      id: "oupF0f-U3WI",
-      tag: "DOCU-STYLE",
-      title: "Creator Documentary Remake",
-      desc: "Transformed raw creator footage into a modern, high-retention documentary edit featuring cinematic pacing and immersive visual storytelling.",
+      id: "vM1aqovUBnc",
+      tag: "Documentary Edit · Recreated for @AskImtinan",
+      title: "Michael Jackson & Thriller — Retention Documentary Edit",
+      desc: "Documentary-style short edit recreated for @AskImtinan covering Michael Jackson's Grammy milestones, Guinness World Records, and Thriller's legacy. Re-ordered every frame for retention with rebuilt timing, pacing, and narrative impact.",
+      tags: ["Documentary Edit", "Frame Re-Ordering", "Pacing & Timing", "AI Voiceover", "Retention Cut"],
     },
     {
-      id: "BFKidZ52-xw",
-      tag: "CINEMATIC DOCU",
-      title: "Documentary Style Upgrade",
-      desc: "Enhanced original creator footage with advanced documentary-style editing, adding visual depth, rich assets, and cinematic pacing to elevate the overall storytelling.",
+      id: "pUtBkVLx_Rg",
+      tag: "Documentary Short · Historical Edit (Hasnain)",
+      title: "Mongol Empire — Berke Khan vs. Hulagu Khan",
+      desc: "Short-form historical documentary edit exploring how Sheikh Saifuddin Bakharzi influenced Berke Khan and the 1262 clash with Hulagu Khan. Built with dynamic voiceover editing, AI motion visuals, historical storytelling, and dramatic sound design.",
+      tags: ["Documentary Short", "Dynamic Voiceover Edit", "AI Motion", "Historical Storytelling", "Sound Design"],
     },
     {
-      id: "IHDWnKDeSUw",
-      tag: "AI Voice & Motion",
-      title: "Dynamic Voiceover Edit",
-      desc: "Trendy, fast-paced edits incorporating advanced motion graphics matched seamlessly with clean AI-voiceover narration.",
+      id: "XYZrT43fZ4k",
+      tag: "Trading & Finance Reel Edit",
+      title: "5 Reasons Traders Lose — Retention Edit",
+      desc: "Fast-paced trading reel breaking down why traders lose despite knowing strategies (profit expectations, risk management, revenge trading, strategy hopping, and mindset). Features animated balance/chart UI overlays, kinetic captions, and punchy retention cuts.",
+      tags: ["Trading Edit", "Kinetic Captions", "Chart & UI Motion", "High-Retention Pacing", "Dynamic Edit"],
     },
   ];
   return (
@@ -366,7 +369,7 @@ function FeaturedWork() {
               className="reveal hover-lift group relative overflow-hidden rounded-3xl glass"
               style={{ transitionDelay: `${i * 80}ms` }}
             >
-              <div className="aspect-[9/16] w-full bg-black">
+              <div className="relative aspect-[9/16] w-full bg-black">
                 <iframe
                   src={`https://www.youtube.com/embed/${it.id}?rel=0&modestbranding=1`}
                   title={it.title}
@@ -375,11 +378,23 @@ function FeaturedWork() {
                   allowFullScreen
                   className="h-full w-full border-0"
                 />
+                <div className="pointer-events-none absolute right-3 top-3 max-w-[calc(100%-1.5rem)] rounded-full border border-white/15 bg-white/[0.08] px-3 py-1 text-[9px] font-medium uppercase tracking-wider text-white backdrop-blur-md">
+                  {it.tag}
+                </div>
               </div>
               <div className="p-5">
-                <div className="text-[10px] uppercase tracking-widest text-[#C4B5FD]">{it.tag}</div>
                 <div className="mt-1 text-lg font-semibold">{it.title}</div>
                 <p className="mt-2 text-sm text-white/70">{it.desc}</p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {it.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[10px] text-white/65"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
           ))}
@@ -492,12 +507,46 @@ function Skills() {
 
 function PortfolioSection() {
   const cards = [
-    { id: "f2ml5npNBuM", cat: "Reel", title: "Modern Motion Graphics", meta: "Trending Style • 24s" },
-    { id: "-EGJjOOI5hQ", cat: "Cinematic", title: "Motivational Narrative", meta: "Storytelling • 22s" },
-    { id: "IHDWnKDeSUw", cat: "YouTube", title: "Dynamic Voiceover Edit", meta: "AI Voice & Graphics • 16s" },
-    { id: "2V5ZZ54Ja6c", cat: "Promo", title: "Trading Group Commercial", meta: "Promo Motion GFX • 28s" },
-    { id: "3tYOEj6ia1s", cat: "Motion", title: "High-End Concept Recreation", meta: "Stunning Visual GFX • 14s" },
-    { id: "9Nyy8cAcGYk", cat: "YouTube", title: "Creator Raw Footage Enhancement", meta: "Vlog Edit & Motion GFX • 24s" },
+    {
+      id: "f2ml5npNBuM",
+      cat: "Reel",
+      title: "Modern Motion Graphics",
+      meta: "Trending Style • 24s",
+      desc: "A short-form reel in a trending visual style.",
+      tags: ["Reel", "Trending Style"],
+    },
+    {
+      id: "-EGJjOOI5hQ",
+      cat: "Cinematic",
+      title: "Motivational Narrative",
+      meta: "Storytelling • 22s",
+      desc: "A cinematic edit shaped around a motivational story.",
+      tags: ["Cinematic", "Storytelling"],
+    },
+    {
+      id: "oupF0f-U3WI",
+      cat: "DOCU-STYLE",
+      title: "Creator Documentary Remake",
+      meta: "Documentary Style",
+      desc: "Transformed raw creator footage into a modern, high-retention documentary edit featuring cinematic pacing and immersive visual storytelling.",
+      tags: ["Documentary Edit", "Cinematic Pacing", "Retention"],
+    },
+    {
+      id: "BFKidZ52-xw",
+      cat: "CINEMATIC DOCU",
+      title: "Documentary Style Upgrade",
+      meta: "Documentary Style",
+      desc: "Enhanced original creator footage with advanced documentary-style editing, adding visual depth, rich assets, and cinematic pacing to elevate the overall storytelling.",
+      tags: ["Documentary Style", "Visual Depth", "Cinematic Pacing"],
+    },
+    {
+      id: "IHDWnKDeSUw",
+      cat: "AI Voice & Motion",
+      title: "Dynamic Voiceover Edit",
+      meta: "AI Voice & Graphics • 16s",
+      desc: "Trendy, fast-paced edits incorporating advanced motion graphics matched seamlessly with clean AI-voiceover narration.",
+      tags: ["AI Voiceover", "Motion Graphics", "Dynamic Edit"],
+    },
   ];
   return (
     <section id="work" className="relative py-24">
@@ -536,6 +585,17 @@ function PortfolioSection() {
               <div className="p-5">
                 <div className="text-base font-semibold">{c.title}</div>
                 <div className="mt-1 text-xs text-muted-foreground">{c.meta}</div>
+                <p className="mt-3 text-sm leading-relaxed text-white/70">{c.desc}</p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {c.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[10px] text-white/65"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
               </div>
             </article>
           ))}
